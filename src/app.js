@@ -17,8 +17,8 @@ app.post("/signup", async (req, res) => {
     //Validation of Data
     validateSignUpData(req);
     // Encrypt the Password
-    const { firstName, lastName, emailId, password } = req.password;
-    const passwordHash = bcrypt.hash(password, 10);
+    const { firstName, lastName, emailId, password } = req.body;
+    const passwordHash = await bcrypt.hash(password, 10);
     console.log(passwordHash);
     // const user = new User({
     //   firstName: "Nandy",
@@ -45,7 +45,7 @@ app.post("/signup", async (req, res) => {
 app.post("/login", async (req, res) => {
   try {
     const { emailId, password } = req.body;
-    const user = await User.find({ emailId: emailId });
+    const user = await User.findOne({ emailId: emailId });
     if (!user) {
       throw new Error("Invalid Creds");
     }
@@ -70,14 +70,14 @@ app.post("/login", async (req, res) => {
   }
 });
 
-app.post("/profile", userAuth, async (req, res) => {
+app.get("/profile", userAuth, async (req, res) => {
   try {
     const cookies = req.cookies;
     console.log(cookies); // undefined - to read it we need middleware/npm library
 
     const user = req.user;
 
-    res.send("Reading", user);
+    res.send(user);
   } catch (err) {
     console.log(err);
   }

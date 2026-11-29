@@ -10,6 +10,7 @@ const userSchema = mongoose.Schema(
       required: true,
       minLength: 4,
       maxLength: 50,
+      index: true,
     },
     lastName: {
       type: String,
@@ -41,6 +42,7 @@ const userSchema = mongoose.Schema(
     },
     gender: {
       type: String,
+      // can use enum also
       validate(value) {
         if (!["male", "female", "others"].includes(value)) {
           throw new Error("Gender data is not valid");

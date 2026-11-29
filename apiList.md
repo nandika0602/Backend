@@ -8,9 +8,10 @@ authRouter
 profileRouter
 - GET /profile/view
 - PATCH /profile/edit
-- PATCH /profile/password
+- PATCH /profile/password  //Forgot Password
 
 connectionRequestRouter
+:status - interested, ignored
 - POST /request/send/interested/:userId
 - POST /request/send/ignored/:userId
 - POST /request/review/accepted/:requestedId

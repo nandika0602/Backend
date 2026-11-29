@@ -12,15 +12,18 @@ profileRouter
 
 connectionRequestRouter
 :status - interested, ignored
+- POST /request/send/:status/:userId
 - POST /request/send/interested/:userId
 - POST /request/send/ignored/:userId
+
+- POST /request/review/:status/:userId
 - POST /request/review/accepted/:requestedId
 - POST /request/review/rejected/:requestedId
 
 userRouter
-- GET /connections
-- GET /requests/received
-- GET /feed
+- GET /user/connections
+- GET /user/requests/received
+- GET /user/feed
 
 
 

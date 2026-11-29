@@ -74,4 +74,48 @@ requestRouter.post(
   },
 );
 
+requestRouter.post(
+  "/request/review/:status/:requestId",
+  userAuth,
+  async (req, res) => {
+    try {
+      const loggedInUser = req.user;
+      const { status, requestId } = req.params;
+      // Validate the Status
+      const allowedStatus = ["accepted", "rejected"];
+      if (!allowedStatus.includes(status)) {
+        return res.status(400).json({
+          message: "Status not allowed",
+        });
+      }
+      // Akshay => Elon
+      // loggedInId === toUserId
+      // status === interested
+      // requestId should be valid
+      const connectionRequest = await ConnectionRequest.findOne({
+        _id: requestId,
+        toUserId: loggedInUser._id,
+        status: "interested",
+      });
+      if (!connectionRequest) {
+        return res
+          .status(404)
+          .json({ message: "Connection Request not found" });
+      }
+      connectionRequest.status = status;
+      const data = await connectionRequest.save();
+      const messages = {
+        accepted: "Connection request accepted successfully",
+        rejected: "Connection request rejected successfully",
+      };
+
+      res.json({
+        message: messages[status] || "Connection status updated successfully",
+        data,
+      });
+    } catch (err) {
+      res.status(400).send(err.message);
+    }
+  },
+);
 module.exports = requestRouter;

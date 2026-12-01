@@ -14,12 +14,6 @@ authRouter.post("/signup", async (req, res) => {
     const { firstName, lastName, emailId, password } = req.body;
     const passwordHash = await bcrypt.hash(password, 10);
     console.log(passwordHash);
-    // const user = new User({
-    //   firstName: "Nandy",
-    //   lastName: "Rajan",
-    //   emailId: "abc@gail.com",
-    //   password: "abc@123",
-    // });
     const user = new User({
       firstName,
       lastName,
@@ -29,8 +23,13 @@ authRouter.post("/signup", async (req, res) => {
     // creating a new instance of the User model
     // const user = new User(userObj);
 
-    await user.save(); // return a promise
-    res.send("User Added Successfully");
+    const savedUser = await user.save(); // return a promise
+    const token = await user.getJWT();
+
+    res.cookie("token", token, {
+      expires: new Date(Date.now() + 8 * 3600000),
+    }); //can see it in postman once we login
+    res.json({ message: "User Added Successfully", data: savedUser });
   } catch (err) {
     res.status(400).send("Error saving the user:" + err.message);
   }
@@ -55,7 +54,7 @@ authRouter.post("/login", async (req, res) => {
       res.cookie("token", token, {
         expires: new Date(Date.now() + 8 * 3600000),
       }); //can see it in postman once we login
-      res.send("Login Successfully");
+      res.send(User);
     } else {
       throw new Error("Invalid Creds");
     }

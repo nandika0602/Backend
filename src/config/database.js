@@ -15,8 +15,7 @@
 
 const mongoose = require("mongoose");
 
-const URI =
-  "mongodb+srv://uidev2002_db_user:Amma143@nodejs.sal7d8p.mongodb.net/devTinder";
+const URI = process.env.DB_CONNECTION_SECRET;
 
 const connectDB = async () => {
   try {

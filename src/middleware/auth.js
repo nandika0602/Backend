@@ -21,7 +21,7 @@ const userAuth = async (req, res, next) => {
       // throw new Error("Token is not valid");
       return res.status(401).send("Please Login");
     }
-    const decodedObj = await jwt.verify(token, "secretkey");
+    const decodedObj = await jwt.verify(token, process.env.JWT_SECRET);
     const { _id } = decodedObj;
     const user = await User.findById(_id);
     if (!user) {
